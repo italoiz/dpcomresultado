@@ -1,46 +1,104 @@
-# Manual da Marca · DP com Resultado (resumo para o código)
+# Manual da Marca · DP com Resultado
 
-Fonte: "Manual de Marca - DP com Resultado (v1)" e o kit `manual-marca/kit/` (brand-tokens.json, logo-defs.svg). Os arquivos brutos ficam fora do repo, em `.scratchpad/branding/` (no `.gitignore`). Copie para `apps/landing-page/public/brand/` só o que o app usar.
+Resumo do "Manual de Marca - DP com Resultado (v1)", aprovado em dezembro de 2026. **A marca em código fica em `packages/brand` (`@repo/brand`)**: tokens, os 30 SVGs do logo, o componente `<Logo />` e a fonte. Importe de lá; nunca copie hex, fonte ou desenho do logo para outro lugar. As regras checáveis para agentes estão na skill `brand-guidelines`.
 
-## Logo: Eixo d|p
+Posicionamento e arquétipos: `project-positioning.md`. Tom de voz e conteúdo: `project-voice-tone.md`.
 
-- Lê-se "dp com Resultado". Símbolo: um **d** e um **p** espelhados em torno de um eixo vertical. O **d** fica na cor do texto; o **p** em cobre.
-- Descritor: **Gestão de Departamento Pessoal**.
-- Versões: horizontal (com e sem descritor), vertical, símbolo isolado, avatar do Instagram.
-- Cores: positivo (fundo claro), negativo (Azul Noite), mono branco, mono noite, mono preto. A variação `-brilho` usa o degradê cobre no p.
-- Arquivos no app (`public/brand/`): `eixo-vertical-negativo-brilho.svg` (hero), `eixo-horizontal-negativo.svg` (imagem OG), `eixo-horizontal-positivo.svg` e `eixo-simbolo-negativo.svg`. O retângulo de fundo e os metadados C2PA dos SVGs originais foram removidos para o logo ficar transparente.
-- Caminhos do símbolo (viewBox `-51 -44 102 88`), usados em `app/icon.svg` e `app/apple-icon.tsx`:
-  - d: `M-15 -44H-3V24H-15V20.785A24 24 0 1 1 -15 -20.785ZM-39 0A12 12 0 1 0 -15 0A12 12 0 1 0 -39 0Z`
-  - p: `M15 44H3V-24H15V-20.785A24 24 0 1 1 15 20.785ZM39 0A12 12 0 1 0 15 0A12 12 0 1 0 39 0Z`
+## 1. O conceito: Eixo d|p
 
-## Paleta "Noite e cobre"
+- O símbolo nasce das letras da sigla: o **d** girado 180° é o **p** (d de departamento, p de pessoal). O d fica na cor do texto; o p em cobre.
+- Leitura: **"Empresa e pessoas, dois lados do mesmo eixo."** Quando a parte de pessoal está em ordem, os dois lados ficam em equilíbrio.
+- O símbolo substitui as letras "DP": o logo se lê **"dp com Resultado"**, numa palavra só. Nunca escreva "DP" ao lado do símbolo.
+- Por que esse conceito: é exclusivo (só existe porque o nome tem d e p), a simetria comunica ordem e controle (arquétipo Governante), não usa metáfora literal (nada de visto, calendário, balança ou aperto de mão, que são clichês do setor), funciona pequeno e senta na linha do texto.
+- Descartados antes: 3 direções (visto, grade, selo) e 4 variações do visto, por usarem símbolos literais.
+- Ponto de atenção: o símbolo sozinho mostra "dp" mas não diz o ramo. Mitigação: descritor fixo nas versões completas, nome por extenso em todo campo de texto, símbolo sozinho só onde o nome já aparece ao lado, teste de 5 segundos com 5 donos de empresa (meta: 4 acertos).
 
-| Token Tailwind  | Nome          | HEX       |
-| --------------- | ------------- | --------- |
-| `noite`         | Azul Noite    | `#0A1628` |
-| `card-escuro`   | Card escuro   | `#14233A` |
-| `cobre`         | Cobre         | `#A86A3D` |
-| `cobre-claro`   | Cobre Claro   | `#D29A6C` |
-| `cobre-texto`   | Cobre Texto   | `#8A5530` |
-| `ardosia`       | Ardósia       | `#4A4F5A` |
-| `ardosia-clara` | Ardósia Clara | `#C2C8D2` |
-| `areia`         | Areia         | `#EDE4D8` |
-| `linho`         | Linho         | `#F6F1EA` |
+## 2. Construção do símbolo
+
+Medidas tiradas da própria fonte Manrope (unidades do viewBox `-51 -44 102 88`):
+
+| Medida          | Valor | Regra                                          |
+| --------------- | ----- | ---------------------------------------------- |
+| X (bojo)        | 48    | Diâmetro do bojo = altura-x da Manrope         |
+| T (haste)       | 12    | ¼ de X, igual à haste da Manrope ExtraBold     |
+| A (ascendente)  | 20    | O d sobe e o p desce a mesma medida            |
+| G (vão do eixo) | 6     | Espaço entre as hastes. Nunca fechar nem abrir |
+
+Os caminhos ficam em `packages/brand/src/logo-paths.ts` (gerado dos SVGs, travado por teste).
+
+## 3. Versões do logo
+
+- **Horizontal com descritor** "Gestão de Departamento Pessoal": versão principal.
+- **Horizontal sem descritor**: abaixo de 260 px de largura e em rodapés de post.
+- **Vertical**: espaços quadrados.
+- **Símbolo**: foto de perfil, favicon, marca d'água.
+- **Avatar do Instagram**: símbolo em negativo num círculo Azul Noite, ocupando cerca de 60% do círculo.
+
+Tons: **positivo** (fundo Linho ou branco), **negativo** (sobre Azul Noite), **mono noite** (carimbo, bordado, brinde), **mono branco** (sobre cobre ou foto escura), **mono preto** (nota fiscal, impressão sem cor). No código: `<Logo layout tone descriptor monoColor shine />`.
+
+### Tamanho mínimo e área de proteção
+
+| Versão                   | Digital | Impresso     |
+| ------------------------ | ------- | ------------ |
+| Horizontal com descritor | 260 px  | 55 mm        |
+| Horizontal sem descritor | 140 px  | 30 mm        |
+| Vertical                 | 160 px  | 35 mm        |
+| Símbolo                  | 16 px   | 6 mm         |
+| Símbolo com brilho       | 48 px   | não imprimir |
+
+Área de proteção: meio bojo (½ X) em volta, sem texto, borda ou imagem. Os SVGs já trazem essa margem.
+
+### Usos incorretos
+
+Distorcer; girar o símbolo; trocar as cores do d e do p; usar cores fora da paleta; repetir "DP" ao lado do símbolo; abrir ou fechar o vão do eixo; fundo sem contraste; sombra, contorno ou brilho dourado.
+
+### Fosco ou com brilho
+
+- O cobre **fosco** é o padrão. O **brilho** (degradê cobre) é para momentos especiais: foto de perfil, capas de destaque, post de lançamento, capa de proposta.
+- Regras: só no p (nunca no d nem nas letras), só em tela e acima de 48 px, um degradê por peça. No impresso, o brilho de verdade é hot stamping cobre.
+- Por quê: o dourado metálico usado em tudo era um dos problemas do logo antigo. Usado pouco, vira assinatura.
+
+## 4. Paleta "Noite e cobre"
+
+| Token (Tailwind / `COLORS`) | Nome          | HEX       | Uso                                 |
+| --------------------------- | ------------- | --------- | ----------------------------------- |
+| `noite`                     | Azul Noite    | `#0A1628` | Base: fundos escuros, logo, títulos |
+| `card-escuro`               | Card escuro   | `#14233A` | Cards sobre o Azul Noite            |
+| `cobre`                     | Cobre         | `#A86A3D` | O p e um destaque por peça          |
+| `cobre-claro`               | Cobre Claro   | `#D29A6C` | O cobre sobre o Azul Noite          |
+| `cobre-texto`               | Cobre Texto   | `#8A5530` | Texto cobre pequeno em fundo claro  |
+| `ardosia`                   | Ardósia       | `#4A4F5A` | Texto de apoio, descritor           |
+| `ardosia-clara`             | Ardósia Clara | `#C2C8D2` | Texto de apoio sobre o Azul Noite   |
+| `areia`                     | Areia         | `#EDE4D8` | Fundos alternados e cards           |
+| `linho`                     | Linho         | `#F6F1EA` | Fundo padrão                        |
 
 Regras de cor:
 
-- Fundo padrão Linho; Azul Noite para capas e peças escuras.
+- Fundo padrão Linho; Azul Noite para capas e peças escuras. Proporção típica: Noite 50%, Linho 30%, Areia 10%, Cobre 6%.
 - Cobre só em **um** destaque por peça e no p do símbolo.
-- Sobre o Azul Noite, use Cobre Claro.
-- Texto cobre pequeno em fundo claro: Cobre Texto.
-- Degradê cobre (opcional, só no p, só em tela e grande). Claro: `#7E4A27 → #B97C4B → #E0AE80 → #9A5F35`. Escuro: `#A86A3D → #E2AC7C → #F6D2AC → #C38552`.
+- Sobre o Azul Noite, o cobre é sempre o Cobre Claro (7,4:1).
+- Cobre sobre Linho dá só 3,9:1: use em títulos grandes e no símbolo; para texto pequeno, Cobre Texto (5,5:1). Azul Noite sobre Linho: 16:1. `contrastRatio` em `@repo/brand/contrast` confere qualquer par.
+- Degradê cobre (opcional): claro `#7E4A27 → #B97C4B → #E0AE80 → #9A5F35`; escuro `#A86A3D → #E2AC7C → #F6D2AC → #C38552` (`COPPER_GRADIENT`).
+- CMYK em `PRINT_COLORS` é estimado para papel couché: confirmar com prova impressa antes da primeira tiragem.
 
-## Tipografia
+Por que essas cores: **azul** é a cor que mais transmite confiança em serviços de dinheiro e lei (e o logo antigo já era azul); escurecido quase até o preto, ganha autoridade e se afasta do azul-royal comum em contabilidades. **Cobre** é o lado humano (o p de pessoas), quente e raro no setor, lembra o dourado que ela usava, mas fosco. **Linho e Areia** no lugar do branco puro lembram papel de qualidade e deixam o feed mais calmo.
 
-- **Manrope** (400, 500, 600, 700, 800). No app: variável auto-hospedada em `app/fonts/manrope-latin-wght-normal.woff2`; para a imagem OG, woff estáticos em `assets/og/`.
+## 5. Tipografia
 
-## Tom de voz
+- **Manrope**, uma família para tudo (geométrica, gratuita, números muito claros). É a mesma fonte do logo. Na falta dela, Arial.
+- Arquivo variável em `packages/brand/assets/fonts/Manrope-wght.ttf` (OFL). Na landing page: woff2 auto-hospedado via `next/font/local` (não usar Google Fonts).
+- Escala para arte de Instagram (1080 px): título 800 / 88 a 104 px; subtítulo 700 / 44 a 52 px; texto de apoio 500 / 36 a 40 px; rótulo, @ e fonte 600 / 28 a 32 px (`TYPE_SCALE_SOCIAL`).
+- Título em até 3 linhas, texto alinhado à esquerda, números sempre em ExtraBold, nada de frase inteira em caixa alta.
 
-- Firme, claro, do lado do dono da empresa. Arquétipos: Governante (70%) + Sábio (30%).
-- Sem juridiquês, sem "alavancar" ou "transformar". No máximo 1 emoji por peça.
-- Fale a língua do dono de empresa: prazo, custo, risco, multa, "sem susto no fim do mês".
+## 6. Aplicações
+
+- **Instagram**: nome do perfil "DP com Resultado" (limite de 30 caracteres, por isso o descritor abre a bio); foto = avatar com brilho; destaques com capas iguais em Azul Noite e ponto cobre; link direto para o WhatsApp com mensagem pronta. Feed 4:5 (1080 × 1350) alternando Noite, Linho e Areia como uma grade; cobre como fundo uma vez a cada nove posts (pilar Bastidores). Fonte da regra sempre no rodapé.
+- **Reels e TikTok**: 1080 × 1920, ela falando para a câmera, legenda sempre ligada, texto curto em Manrope ExtraBold dentro da área segura.
+- **Papelaria**: cartão 90 × 50 mm, couché fosco 300 g, frente com logo horizontal e p em hot stamping cobre, verso Azul Noite com contatos e o símbolo sangrando no canto. Assinatura de e-mail com nome, descritor, telefone, @ e site.
+- **Slides**: 16:9 (1280 × 720), PDF via Chromium headless.
+
+Formatos em `FORMATS` (`@repo/brand/tokens`).
+
+## Arquivos de origem
+
+Os PDFs do manual (versão completa e versão v1 em linguagem simples) e o gerador dos SVGs ficam fora do repo. Coloque cópias locais em `.scratchpad/branding/` (no `.gitignore`) se precisar consultar.
