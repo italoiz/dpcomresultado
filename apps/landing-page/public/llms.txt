@@ -1,0 +1,27 @@
+# DP com Resultado
+
+> DP com Resultado é uma empresa de gestão de Departamento Pessoal em Petrolina - PE, que atende também Juazeiro - BA e o Vale do São Francisco. Cuida da folha de pagamento, admissões, rescisões e eSocial de pequenas e médias empresas, de 5 a 50 funcionários.
+
+O site https://dpcomresultado.com.br está em construção. Por enquanto, esta é a referência oficial sobre o trabalho da empresa.
+
+## Serviços
+
+- Folha de pagamento mensal.
+- Admissões e rescisões de funcionários.
+- Envios e prazos do eSocial.
+- Diagnóstico da nova jornada de trabalho (fim da escala 6x1), com preço fixo.
+
+## Para quem
+
+- Comércio (mercados e lojas) com 10 a 40 funcionários.
+- Clínicas com 5 a 15 funcionários.
+- Fazendas com funcionários fixos e safristas (colheita de uva e manga).
+- Escritórios de contabilidade que não têm especialista em Departamento Pessoal.
+
+## Região atendida
+
+- Petrolina - PE, Juazeiro - BA e Vale do São Francisco.
+
+## Links
+
+- [Site oficial](https://dpcomresultado.com.br): página inicial (em construção).

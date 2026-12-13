@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paleta "Noite e cobre" da marca DP com Resultado (.agents/knowledge/project-brand-manual.md) */
+  --color-noite: #0a1628;
+  --color-card-escuro: #14233a;
+  --color-cobre: #a86a3d;
+  --color-cobre-claro: #d29a6c;
+  --color-cobre-texto: #8a5530;
+  --color-ardosia: #4a4f5a;
+  --color-ardosia-clara: #c2c8d2;
+  --color-areia: #ede4d8;
+  --color-linho: #f6f1ea;
+}

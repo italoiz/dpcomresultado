@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@import "@repo/tailwind-config";
+
+/* Variável definida por next/font em app/layout.tsx */
+@theme inline {
+  --font-sans: var(--font-manrope);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-fade-up {
+  animation: fade-up 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body {
+  @apply bg-noite font-sans text-areia antialiased;
+}
