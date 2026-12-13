@@ -1,0 +1,45 @@
+{
+  "name": "@repo/brand",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Marca DP com Resultado: tokens, logos (SVG e <Logo />) e fonte, fonte única para site, dashboards, apresentações e criativos",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "assets"
+  ],
+  "exports": {
+    ".": "./dist/index.js",
+    "./tokens": "./dist/tokens.js",
+    "./contrast": "./dist/contrast.js",
+    "./logo": "./dist/components/logo.js",
+    "./logo-paths": "./dist/logo-paths.js",
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.json": "./dist/tokens.json",
+    "./assets/*": "./assets/*"
+  },
+  "scripts": {
+    "build": "tsc && node scripts/build-tokens.mjs",
+    "dev": "tsc --watch",
+    "generate:logo-paths": "node scripts/generate-logo-paths.mjs",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src scripts --max-warnings 0",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "react": "19.3.0"
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "@types/node": "26.6.3",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "eslint": "10.11.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
