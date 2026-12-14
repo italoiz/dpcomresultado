@@ -4,7 +4,7 @@ Princípio guia: **cada unidade de trabalho deve tornar as próximas mais fácei
 
 Trabalho tradicional é linear: resolva A, resolva B, resolva C, e cada um custa o mesmo. Trabalho que compõe é exponencial: resolva A, ensine o sistema, B custa metade, C custa um quarto.
 
-Inspiração: guia público da Every (https://every.to/guides/compound-engineering). O mesmo conceito já foi aplicado no projeto Zapster. Este doc adapta para a landing page da Jessica Lopes, onde o "gosto" a ser codificado é tanto de código quanto de **marca, design e copy**.
+Inspiração: guia público da Every (https://every.to/guides/compound-engineering). O mesmo conceito já foi aplicado no projeto Zapster. Este doc adapta para a DP com Resultado (landing page, conteúdo e peças de marca), onde o "gosto" a ser codificado é tanto de código quanto de **marca, design e copy**.
 
 ## O loop
 
@@ -42,7 +42,7 @@ Se a resposta à (1) passou de ~15 min e o problema pode se repetir com outro ag
 
 Quando algo falha e **deveria ter sido prevenido**, considere que você foi "multado em $100" e invista isso numa correção permanente: uma regra, um pitfall doc, uma skill, um token de design, uma entrada na base de conhecimento.
 
-Exemplos prováveis neste projeto: uma cor fora da paleta que passou pela revisão, um logo distorcido ou abaixo do tamanho mínimo, um título forçado em `uppercase` com Cinzel. Cada um desses deveria virar uma regra concreta (token no Tailwind, componente que encapsula o logo, item em um pitfall doc) para não acontecer de novo.
+Exemplos prováveis neste projeto: uma cor fora da paleta que passou pela revisão, um logo distorcido ou abaixo do tamanho mínimo, um título inteiro em caixa alta, um prazo de lei sem fonte. Cada um desses deveria virar uma regra concreta (token em `@repo/brand`, uma prop a menos no `<Logo />`, um teste, item em um pitfall doc) para não acontecer de novo.
 
 ## Onde a lição mora: árvore de decisão
 

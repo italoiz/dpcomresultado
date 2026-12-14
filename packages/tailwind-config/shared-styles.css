@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  /* Paleta "Noite e cobre" da marca DP com Resultado (.agents/knowledge/project-brand-manual.md) */
+  /* Paleta "Noite e cobre" da marca DP com Resultado (espelho de COLORS em packages/brand/src/tokens.ts; tokens.test.ts trava os dois) */
   --color-noite: #0a1628;
   --color-card-escuro: #14233a;
   --color-cobre: #a86a3d;
