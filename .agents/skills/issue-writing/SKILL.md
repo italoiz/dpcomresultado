@@ -122,7 +122,16 @@ Se o texto precisa de "e também", provavelmente são duas issues. Lote de itens
 
 ## Regra 4: critérios de aceite verificáveis
 
-Cada item é algo que se confere com sim ou não: "o botão aparece em telas de 360 px", "o título tem até 3 linhas no feed", "o contraste do texto é ≥ 4,5:1". Evite "ficar bonito", "melhorar o SEO". Para regra de marca ou de funil, aponte o knowledge em vez de reescrever a regra.
+Cada item é algo que se confere com sim ou não: "o botão aparece em telas de 360 px", "o título tem até 3 linhas no feed", "o contraste do texto é ≥ 4,5:1". Evite "ficar bonito", "melhorar o SEO", "rápido", "intuitivo": troque pelo número ou pelo comportamento. Para regra de marca ou de funil, aponte o knowledge em vez de reescrever a regra.
+
+- **Observável de fora**: uma tela, uma mensagem recebida, um arquivo gerado. "Refatorar X" não é critério.
+- **Dado / quando / então** quando houver estado: `Dado <estado>, quando <ação>, então <resultado>`. Obriga a deixar a pré-condição explícita.
+- **Caminho feliz e caminho de falha**: pelo menos um critério sobre o que **não** pode acontecer ou deve falhar com segurança (ex.: "sem número de WhatsApp configurado, o botão não aparece em vez de abrir um link quebrado").
+- **No máximo 7.** Mais que isso, ou um item com "e também", são duas issues.
+- **Bug começa pelo teste de regressão**: "existe um teste que reproduz o bug e falha sem o conserto".
+
+Bom: `- [ ] Dado a página de Petrolina aberta num celular de 360 px, quando a pessoa toca no botão do WhatsApp, então abre a conversa com a mensagem que identifica a página.`
+Ruim: `- [ ] O botão do WhatsApp funciona.` (Em qual página? Em qual tela? Com qual mensagem?)
 
 ## Regra 5: dados e fatos
 
@@ -141,6 +150,30 @@ Cada item é algo que se confere com sim ou não: "o botão aparece em telas de 
 
 Use os rótulos que existirem no repositório (`gh api repos/italoiz/dpcomresultado/labels`). Sugestão mínima, se ainda não houver: `bug`, `feature`, `conteúdo`, `marca`, `bloqueado`. Não crie rótulo novo sem combinar.
 
+## Regra 8: fora do escopo e como validar (em issue que vai para um agente)
+
+Agentes ampliam o escopo quando veem uma oportunidade no caminho, e o que a issue não diz eles adivinham. Em toda issue de feature, bug ou tarefa que vá para um agente, inclua:
+
+- **Fora do escopo**: o que **não** fazer, mesmo parecendo útil (não mexer em outra página, não trocar dependências, não consertar outros bugs achados no caminho: abrir uma issue para cada). Se nada vier à cabeça, pense no que um agente bem-intencionado provavelmente acrescentaria e proíba isso.
+- **Onde mexer**: arquivos ou pacotes que se espera tocar (ex.: `apps/landing-page/app/...`, `packages/brand`). "A investigar" vale: o agente investiga e relata antes de mudar código.
+- **Decisões já tomadas**: o que foi combinado, escrito, para o PR não reabrir.
+- **Como validar**: os comandos exatos e os testes que precisam passar (ex.: `pnpm turbo run build lint check-types test`), mais a conferência manual se houver (qual página, qual tela).
+
+## Regra 9: pronta para um agente
+
+Só entregue a issue a um agente quando:
+
+- [ ] Problema/contexto, resultado esperado, critérios de aceite, fora do escopo e como validar estão preenchidos (bug: também o que acontece, o que deveria acontecer e como reproduzir).
+- [ ] Todo critério é observável e verificável, e são no máximo 7.
+- [ ] Não há pergunta em aberto, ou elas estão numa seção "Perguntas em aberto" que diz "Nenhuma".
+- [ ] Dependências listadas e já resolvidas, ou explicitamente não bloqueantes.
+
+## Anti-padrões
+
+- **A solução como issue**: "mudar a linha 42 de X" esconde o objetivo. Descreva o resultado; a dica vai em "Onde mexer".
+- **Decisão escondida**: "decidir depois" dentro de um critério. Decisões vão para "Perguntas em aberto" e a issue não está pronta até serem respondidas.
+- **Contexto só na cabeça de alguém**: "como combinamos". Escreva o que foi combinado.
+
 ## Fluxo
 
 1. Entenda o pedido e leia o knowledge relacionado (marca, funil, ICP).
@@ -153,6 +186,7 @@ Use os rótulos que existirem no repositório (`gh api repos/italoiz/dpcomresult
 - [ ] Título diz o resultado ou o sintoma, sem prefixo de commit.
 - [ ] Um problema por issue.
 - [ ] Modelo certo preenchido; "fora do escopo" quando houver risco de crescer.
-- [ ] Critérios de aceite verificáveis.
+- [ ] Critérios de aceite verificáveis, com caminho de falha, no máximo 7.
+- [ ] Para agente: fora do escopo, onde mexer e como validar preenchidos.
 - [ ] Fatos com fonte; pendências da cliente explícitas.
 - [ ] 1 parágrafo = 1 linha no corpo.
