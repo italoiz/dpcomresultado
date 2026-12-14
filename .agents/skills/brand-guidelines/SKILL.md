@@ -9,15 +9,16 @@ A marca vive em código, em `packages/brand` (`@repo/brand`). Este arquivo é a 
 
 **Nunca copie um hex, o nome de uma fonte ou o desenho do logo para um lugar novo.** Importe:
 
-| Precisa de                                                            | Fonte                                                                  |
-| --------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Cores, degradê, fonte, escala tipográfica, tamanhos mínimos, formatos | `packages/brand/src/tokens.ts` (`@repo/brand/tokens`)                  |
-| Logo em React (todas as versões)                                      | `<Logo />` em `@repo/brand/logo`                                       |
-| Logo como arquivo (redes, gráfica, decks em HTML)                     | `packages/brand/assets/logos/eixo-*.svg`                               |
-| Fonte Manrope                                                         | `packages/brand/assets/fonts/Manrope-wght.ttf` (OFL)                   |
-| Variáveis CSS / JSON para HTML puro, slides, scripts                  | `@repo/brand/tokens.css`, `@repo/brand/tokens.json` (gerados no build) |
-| Classes Tailwind (`bg-noite`, `text-cobre-claro`...)                  | `packages/tailwind-config/shared-styles.css`                           |
-| Conferir contraste                                                    | `contrastRatio` em `@repo/brand/contrast`                              |
+| Precisa de                                                            | Fonte                                                                                        |
+| --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Cores, degradê, fonte, escala tipográfica, tamanhos mínimos, formatos | `packages/brand/src/tokens.ts` (`@repo/brand/tokens`)                                        |
+| Logo em React (todas as versões)                                      | `<Logo />` em `@repo/brand/logo`                                                             |
+| Logo como arquivo (redes, gráfica, decks em HTML)                     | `packages/brand/assets/logos/eixo-*.svg`                                                     |
+| Fonte Manrope                                                         | `packages/brand/assets/fonts/Manrope-wght.ttf` (OFL)                                         |
+| Manual completo para ver (brand book)                                 | `packages/brand/dist/brand-book.html` (gerado no build, fonte em `packages/brand/src/book/`) |
+| Variáveis CSS / JSON para HTML puro, slides, scripts                  | `@repo/brand/tokens.css`, `@repo/brand/tokens.json` (gerados no build)                       |
+| Classes Tailwind (`bg-noite`, `text-cobre-claro`...)                  | `packages/tailwind-config/shared-styles.css`                                                 |
+| Conferir contraste                                                    | `contrastRatio` em `@repo/brand/contrast`                                                    |
 
 `tokens.test.ts` falha se o tema Tailwind e `COLORS` se desencontrarem: mude os dois no mesmo PR. Trocou um SVG em `assets/logos`? Rode `pnpm --filter @repo/brand generate:logo-paths`.
 

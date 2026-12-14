@@ -28,7 +28,7 @@ Skills autoritativas ficam em `.agents/skills/<name>/SKILL.md`, com symlink em `
 ## Workspaces
 
 - `apps/landing-page`: the DP com Resultado landing page (currently an "em construção" page), Next.js 16 App Router, dev server on port **3001**
-- `packages/brand` (`@repo/brand`): the brand in code: tokens (`src/tokens.ts`), the 30 official logo SVGs (`assets/logos/`), the `<Logo />` component, the Manrope font and generated `tokens.css`/`tokens.json`; compiled to `dist/`, tested with Vitest
+- `packages/brand` (`@repo/brand`): the brand in code: tokens (`src/tokens.ts`), the 30 official logo SVGs (`assets/logos/`), the `<Logo />` component, the Manrope font, generated `tokens.css`/`tokens.json` and the brand book `dist/brand-book.html` (self-contained HTML manual rendered from `src/book/`); compiled to `dist/`, tested with Vitest
 - `packages/ui` (`@repo/ui`): shared React components, compiled to `dist/`
 - `packages/tailwind-config` (`@repo/tailwind-config`): shared Tailwind v4 theme (`shared-styles.css`) and PostCSS config
 - `packages/eslint-config`, `packages/typescript-config`: shared flat ESLint configs and tsconfigs
