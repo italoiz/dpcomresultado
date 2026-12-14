@@ -30,7 +30,7 @@ Títulos em inglês, no presente, 3ª pessoa, **sem "should"** e sem gerúndio. 
 - ❌ `it('should render the logo')`
 - ❌ `it('rendering the logo')`, `it('test that it renders')`
 
-(O código e os testes ficam em inglês; textos de interface, mensagens de erro para o usuário e knowledge, em pt-BR.)
+(O código e os testes ficam em inglês, inclusive valores de props usados nos testes, como `tone: "negative"`; textos de interface, mensagens de erro para o usuário e knowledge, em pt-BR. Ver `.agents/knowledge/code-language.md`.)
 
 ## Regra 3: a fábrica `makeSut`
 

@@ -25,4 +25,6 @@ Uma linha por documento. Ao criar um knowledge novo em `.agents/knowledge/`, adi
 
 ## Processo
 
+- [Idioma do código](code-language.md): todo código em en_US, inclusive valores de props, comentários, JSDoc e README de pacote; copy, nomes de cor da paleta e arquivos de marca ficam em pt-BR. Consultar SEMPRE ao criar ou revisar componente.
+
 - [Compound Engineering](compound-engineering.md): o loop Plan → Work → Review → Compound, a $100 Rule e a árvore de decisão de onde cada aprendizado deve morar.

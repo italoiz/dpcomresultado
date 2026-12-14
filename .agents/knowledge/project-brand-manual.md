@@ -34,7 +34,7 @@ Os caminhos ficam em `packages/brand/src/logo-paths.ts` (gerado dos SVGs, travad
 - **Símbolo**: foto de perfil, favicon, marca d'água.
 - **Avatar do Instagram**: símbolo em negativo num círculo Azul Noite, ocupando cerca de 60% do círculo.
 
-Tons: **positivo** (fundo Linho ou branco), **negativo** (sobre Azul Noite), **mono noite** (carimbo, bordado, brinde), **mono branco** (sobre cobre ou foto escura), **mono preto** (nota fiscal, impressão sem cor). No código: `<Logo layout tone descriptor monoColor shine />`.
+Tons: **positivo** (fundo Linho ou branco), **negativo** (sobre Azul Noite), **mono noite** (carimbo, bordado, brinde), **mono branco** (sobre cobre ou foto escura), **mono preto** (nota fiscal, impressão sem cor). No código: `<Logo layout tone descriptor monoColor shine />`, com valores em inglês (`tone="positive" | "negative" | "mono"`, `monoColor="navy" | "white" | "black"`, `layout="symbol"` para o símbolo; ver `code-language.md`).
 
 ### Tamanho mínimo e área de proteção
 
@@ -78,7 +78,7 @@ Regras de cor:
 - Cobre só em **um** destaque por peça e no p do símbolo.
 - Sobre o Azul Noite, o cobre é sempre o Cobre Claro (7,4:1).
 - Cobre sobre Linho dá só 3,9:1: use em títulos grandes e no símbolo; para texto pequeno, Cobre Texto (5,5:1). Azul Noite sobre Linho: 16:1. `contrastRatio` em `@repo/brand/contrast` confere qualquer par.
-- Degradê cobre (opcional): claro `#7E4A27 → #B97C4B → #E0AE80 → #9A5F35`; escuro `#A86A3D → #E2AC7C → #F6D2AC → #C38552` (`COPPER_GRADIENT`).
+- Degradê cobre (opcional): claro `#7E4A27 → #B97C4B → #E0AE80 → #9A5F35`; escuro `#A86A3D → #E2AC7C → #F6D2AC → #C38552` (`COPPER_GRADIENT.light` / `.dark`).
 - CMYK em `PRINT_COLORS` é estimado para papel couché: confirmar com prova impressa antes da primeira tiragem.
 
 Por que essas cores: **azul** é a cor que mais transmite confiança em serviços de dinheiro e lei (e o logo antigo já era azul); escurecido quase até o preto, ganha autoridade e se afasta do azul-royal comum em contabilidades. **Cobre** é o lado humano (o p de pessoas), quente e raro no setor, lembra o dourado que ela usava, mas fosco. **Linho e Areia** no lugar do branco puro lembram papel de qualidade e deixam o feed mais calmo.

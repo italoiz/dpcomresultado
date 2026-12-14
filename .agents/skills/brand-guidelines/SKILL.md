@@ -32,7 +32,7 @@ A marca vive em código, em `packages/brand` (`@repo/brand`). Este arquivo é a 
 
 ## Regra 2: logo Eixo d|p
 
-- Use `<Logo />` ou os SVGs. Props: `layout` (`horizontal` | `vertical` | `simbolo` | `avatar`), `tone` (`positivo` | `negativo` | `mono`), `descriptor`, `monoColor` (`noite` | `branco` | `preto`), `shine`, `height`/`width`, `title`.
+- Use `<Logo />` ou os SVGs. Props: `layout` (`horizontal` | `vertical` | `symbol` | `avatar`), `tone` (`positive` | `negative` | `mono`), `descriptor`, `monoColor` (`navy` | `white` | `black`), `shine`, `height`/`width`, `title`.
 - `positivo` em fundo claro; `negativo` sobre Azul Noite; `mono` para carimbo, bordado, nota fiscal ou sobre cobre/foto.
 - O logo se lê **"dp com Resultado"**: nunca escreva "DP" ao lado do símbolo. Em texto corrido, a marca é sempre "DP com Resultado".
 - Tamanho mínimo (largura): horizontal com descritor 260 px; sem descritor 140 px; vertical 160 px; símbolo 16 px. Abaixo disso, troque de versão.
