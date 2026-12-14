@@ -25,22 +25,17 @@ describe("contrastRatio", () => {
   it("rejects a color outside the #RRGGBB format", () => {
     const { sut } = makeSut();
 
-    expect(() => sut("cobre", COLORS.linho)).toThrow("Cor inválida");
+    expect(() => sut("cobre", COLORS.linho)).toThrow("Invalid color");
   });
 });
 
 describe("palette contrast (manual de marca)", () => {
   it.each([
-    ["Azul Noite sobre Linho", COLORS.noite, COLORS.linho, 15],
-    ["Cobre Texto sobre Linho", COLORS["cobre-texto"], COLORS.linho, 4.5],
-    ["Cobre Claro sobre Azul Noite", COLORS["cobre-claro"], COLORS.noite, 7],
-    ["Ardósia sobre Linho", COLORS.ardosia, COLORS.linho, 4.5],
-    [
-      "Ardósia Clara sobre Azul Noite",
-      COLORS["ardosia-clara"],
-      COLORS.noite,
-      4.5,
-    ],
+    ["Azul Noite on Linho", COLORS.noite, COLORS.linho, 15],
+    ["Cobre Texto on Linho", COLORS["cobre-texto"], COLORS.linho, 4.5],
+    ["Cobre Claro on Azul Noite", COLORS["cobre-claro"], COLORS.noite, 7],
+    ["Ardósia on Linho", COLORS.ardosia, COLORS.linho, 4.5],
+    ["Ardósia Clara on Azul Noite", COLORS["ardosia-clara"], COLORS.noite, 4.5],
   ])("keeps %s at or above %s:1", (_label, text, background, minimum) => {
     const { sut } = makeSut();
 

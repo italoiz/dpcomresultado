@@ -25,7 +25,7 @@ describe("Logo", () => {
   });
 
   it("uses white letters and Cobre Claro on the negative tone", () => {
-    const { fills } = makeSut({ tone: "negativo" });
+    const { fills } = makeSut({ tone: "negative" });
 
     expect(fills).toEqual([
       "#FFFFFF",
@@ -37,7 +37,7 @@ describe("Logo", () => {
   });
 
   it("paints every shape with one approved color on the mono tone", () => {
-    const { fills } = makeSut({ tone: "mono", monoColor: "preto" });
+    const { fills } = makeSut({ tone: "mono", monoColor: "black" });
 
     expect(new Set(fills)).toEqual(new Set(["#000000"]));
   });
@@ -50,14 +50,14 @@ describe("Logo", () => {
   });
 
   it("renders only the d and the p on the symbol layout", () => {
-    const { sut, fills } = makeSut({ layout: "simbolo" });
+    const { sut, fills } = makeSut({ layout: "symbol" });
 
     expect(sut).toContain('viewBox="0 0 150 136"');
     expect(fills).toEqual([COLORS.noite, COLORS.cobre]);
   });
 
   it("renders the avatar as a negative symbol on an Azul Noite circle", () => {
-    const { sut, fills } = makeSut({ layout: "avatar", tone: "positivo" });
+    const { sut, fills } = makeSut({ layout: "avatar", tone: "positive" });
 
     expect(sut).toContain("<circle");
     expect(fills).toEqual([COLORS.noite, "#FFFFFF", COLORS["cobre-claro"]]);
@@ -70,13 +70,13 @@ describe("Logo", () => {
     expect(fills.filter((fill) => fill === `url(#${gradientId})`)).toHaveLength(
       1,
     );
-    expect(sut).toContain(`stop-color="${COPPER_GRADIENT.claro[2].color}"`);
+    expect(sut).toContain(`stop-color="${COPPER_GRADIENT.light[2].color}"`);
   });
 
   it("uses the dark-background gradient on the negative tone", () => {
-    const { sut } = makeSut({ shine: true, tone: "negativo" });
+    const { sut } = makeSut({ shine: true, tone: "negative" });
 
-    expect(sut).toContain(`stop-color="${COPPER_GRADIENT.escuro[2].color}"`);
+    expect(sut).toContain(`stop-color="${COPPER_GRADIENT.dark[2].color}"`);
   });
 
   it("ignores shine on the mono tone", () => {
@@ -86,7 +86,7 @@ describe("Logo", () => {
   });
 
   it("keeps the proportion when only the width is given", () => {
-    const { sut } = makeSut({ layout: "simbolo", width: 150 });
+    const { sut } = makeSut({ layout: "symbol", width: 150 });
 
     expect(sut).toContain('width="150"');
     expect(sut).toContain('height="136"');

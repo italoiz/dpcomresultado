@@ -3,32 +3,32 @@ import { useId, type CSSProperties } from "react";
 import { LOGO_LAYOUTS, SYMBOL_PATHS } from "../logo-paths.js";
 import { BRAND, COLORS, LOGO_MONO_COLORS, LOGO_TONES } from "../tokens.js";
 
-export type LogoLayout = "horizontal" | "vertical" | "simbolo" | "avatar";
+export type LogoLayout = "horizontal" | "vertical" | "symbol" | "avatar";
 
 /**
- * `positivo`: fundo claro (Linho, Areia, branco).
- * `negativo`: sobre o Azul Noite ou foto escura.
- * `mono`: uma cor só (carimbo, bordado, nota fiscal, sobre cobre).
+ * `positive`: light background (Linho, Areia, white).
+ * `negative`: on Azul Noite or a dark photo.
+ * `mono`: a single color (stamp, embroidery, invoice, on copper).
  */
-export type LogoTone = "positivo" | "negativo" | "mono";
+export type LogoTone = "positive" | "negative" | "mono";
 
 export type LogoMonoColor = keyof typeof LOGO_MONO_COLORS;
 
 export interface LogoProps {
-  /** Versão do logo. `avatar` é o símbolo num círculo Azul Noite (foto de perfil), sempre em negativo. */
+  /** Logo version. `avatar` is the symbol on an Azul Noite circle (profile picture), always negative. */
   layout?: LogoLayout;
   tone?: LogoTone;
-  /** Só no horizontal: mostra o descritor "Gestão de Departamento Pessoal". Abaixo de 260 px de largura, use `false`. */
+  /** Horizontal only: shows the "Gestão de Departamento Pessoal" descriptor. Below 260 px wide, use `false`. */
   descriptor?: boolean;
-  /** Só com `tone="mono"`: uma das cores aprovadas. */
+  /** Only with `tone="mono"`: one of the approved colors. */
   monoColor?: LogoMonoColor;
-  /** Degradê cobre no p. Opcional, só em tela e acima de 48 px. Ignorado em `mono`. */
+  /** Copper gradient on the p. Optional, screen only and above 48 px. Ignored on `mono`. */
   shine?: boolean;
-  /** Altura em px (a largura sai da proporção). Informe `height` ou `width`. */
+  /** Height in px (the width follows the proportion). Pass `height` or `width`. */
   height?: number;
-  /** Largura em px (a altura sai da proporção). */
+  /** Width in px (the height follows the proportion). */
   width?: number;
-  /** Texto para leitores de tela. `null` marca o logo como decorativo. */
+  /** Text for screen readers. `null` marks the logo as decorative. */
   title?: string | null;
   className?: string;
   style?: CSSProperties;
@@ -38,9 +38,9 @@ const AVATAR = { size: 320, scale: 1.8196 } as const;
 
 function geometryFor(layout: LogoLayout, descriptor: boolean) {
   if (layout === "horizontal")
-    return LOGO_LAYOUTS[descriptor ? "horizontal" : "horizontal-sem-descritor"];
+    return LOGO_LAYOUTS[descriptor ? "horizontal" : "horizontal-no-descriptor"];
   if (layout === "vertical") return LOGO_LAYOUTS.vertical;
-  if (layout === "simbolo") return LOGO_LAYOUTS.simbolo;
+  if (layout === "symbol") return LOGO_LAYOUTS.symbol;
   return {
     descriptor: [],
     symbol: { scale: AVATAR.scale, x: AVATAR.size / 2, y: AVATAR.size / 2 },
@@ -64,20 +64,20 @@ function colorsFor(tone: LogoTone, monoColor: LogoMonoColor) {
 }
 
 /**
- * Logo oficial Eixo d|p como SVG inline (sem requisição extra). Todas as
- * versões do manual saem daqui; os mesmos desenhos existem como arquivo em
- * `@repo/brand/assets/logos/`.
+ * Official Eixo d|p logo as inline SVG (no extra request). Every version in
+ * the brand manual comes from here; the same drawings exist as files in
+ * `@repo/brand/assets/logos/`. There is deliberately no free color prop.
  *
  * @example
- * <Logo tone="negativo" height={40} />
- * <Logo layout="simbolo" shine width={64} />
- * <Logo tone="mono" monoColor="branco" descriptor={false} />
+ * <Logo tone="negative" height={40} />
+ * <Logo layout="symbol" shine width={64} />
+ * <Logo tone="mono" monoColor="white" descriptor={false} />
  */
 export function Logo({
   layout = "horizontal",
-  tone = "positivo",
+  tone = "positive",
   descriptor = true,
-  monoColor = "noite",
+  monoColor = "navy",
   shine = false,
   height,
   width,
@@ -85,9 +85,9 @@ export function Logo({
   className,
   style,
 }: LogoProps) {
-  const gradientId = `dpcr-cobre-${useId().replace(/[^\w-]/g, "")}`;
-  // O avatar é sempre negativo: símbolo claro sobre o círculo Azul Noite.
-  const effectiveTone: LogoTone = layout === "avatar" ? "negativo" : tone;
+  const gradientId = `dpcr-copper-${useId().replace(/[^\w-]/g, "")}`;
+  // The avatar is always negative: light symbol on the Azul Noite circle.
+  const effectiveTone: LogoTone = layout === "avatar" ? "negative" : tone;
   const geometry = geometryFor(layout, descriptor);
   const colors = colorsFor(effectiveTone, monoColor);
   const gradient = shine ? colors.gradient : null;

@@ -1,32 +1,33 @@
 /**
- * Tokens da marca DP com Resultado: a fonte única de cores, degradê, fonte,
- * regras do logo e formatos. Tudo que leva a marca (site, dashboards,
- * apresentações, criativos) importa daqui em vez de copiar um hex.
+ * DP com Resultado brand tokens: the single source for colors, gradient,
+ * font, logo rules and formats. Everything that carries the brand (site,
+ * dashboards, decks, creatives) imports from here instead of copying a hex.
  *
- * `tokens.test.ts` falha se o tema Tailwind
- * (`packages/tailwind-config/shared-styles.css`) se desencontrar de `COLORS`.
- * Mudou uma cor? Mude os dois no mesmo PR.
+ * `tokens.test.ts` fails if the Tailwind theme
+ * (`packages/tailwind-config/shared-styles.css`) drifts from `COLORS`.
+ * Changed a color? Change both in the same PR.
+ *
+ * Color keys are the palette's proper names from the brand manual (they are
+ * also the Tailwind class names, e.g. `bg-noite`), so they stay in Portuguese.
+ * Everything else in this package is en_US.
  */
 
 export const BRAND = {
-  /** Nome por extenso em todo campo de texto (perfil, e-mail, proposta). */
+  /** Full name, used in every text field (profile, e-mail, proposal). */
   name: "DP com Resultado",
-  /** Como o logo é lido: o símbolo d|p substitui a sigla "DP". */
+  /** How the logo reads: the d|p symbol replaces the letters "DP". */
   logoReads: "dp com Resultado",
   descriptor: "Gestão de Departamento Pessoal",
-  /** Frase de assinatura do conceito Eixo d|p. */
+  /** Signature line of the Eixo d|p concept. */
   signature: "Empresa e pessoas, dois lados do mesmo eixo.",
-  /** Frase principal do site (deck do funil). */
+  /** Main headline of the site (from the funnel deck). */
   headline: "O DP da sua empresa em dia, sem susto no fim do mês.",
   instagram: "@dpcomresultado",
   site: "https://dpcomresultado.com.br",
   region: "Petrolina (PE) e Juazeiro (BA)",
 } as const;
 
-/**
- * Paleta "Noite e cobre". As chaves são os nomes dos tokens do Tailwind
- * (`bg-noite`, `text-cobre-claro`...).
- */
+/** "Noite e cobre" palette, keyed by the Tailwind token names. */
 export const COLORS = {
   noite: "#0A1628",
   "card-escuro": "#14233A",
@@ -41,32 +42,35 @@ export const COLORS = {
 
 export type ColorToken = keyof typeof COLORS;
 
-/** Nome de cada cor no manual e para que ela serve. */
+/** Name of each color in the brand manual and what it is for. */
 export const COLOR_ROLES: Record<ColorToken, { name: string; use: string }> = {
-  noite: { name: "Azul Noite", use: "Base: fundos escuros, logo, títulos" },
+  noite: { name: "Azul Noite", use: "Base: dark backgrounds, logo, headings" },
   "card-escuro": {
     name: "Card escuro",
-    use: "Cards e superfícies sobre o Azul Noite",
+    use: "Cards and surfaces on Azul Noite",
   },
-  cobre: { name: "Cobre", use: "O p do símbolo e um destaque por peça" },
-  "cobre-claro": { name: "Cobre Claro", use: "O cobre sobre o Azul Noite" },
+  cobre: {
+    name: "Cobre",
+    use: "The p of the symbol and one highlight per piece",
+  },
+  "cobre-claro": { name: "Cobre Claro", use: "Copper on Azul Noite" },
   "cobre-texto": {
     name: "Cobre Texto",
-    use: "Texto cobre pequeno em fundo claro",
+    use: "Small copper text on light backgrounds",
   },
   ardosia: {
     name: "Ardósia",
-    use: "Texto de apoio e descritor em fundo claro",
+    use: "Supporting text and descriptor on light backgrounds",
   },
   "ardosia-clara": {
     name: "Ardósia Clara",
-    use: "Texto de apoio e descritor sobre o Azul Noite",
+    use: "Supporting text and descriptor on Azul Noite",
   },
-  areia: { name: "Areia", use: "Fundos alternados e cards claros" },
-  linho: { name: "Linho", use: "Fundo padrão" },
+  areia: { name: "Areia", use: "Alternate backgrounds and light cards" },
+  linho: { name: "Linho", use: "Default background" },
 };
 
-/** Proporção das cores numa peça típica (manual, página da paleta). */
+/** Share of each color in a typical piece (brand manual, palette page). */
 export const COLOR_PROPORTION = {
   noite: 0.5,
   linho: 0.3,
@@ -74,7 +78,7 @@ export const COLOR_PROPORTION = {
   cobre: 0.06,
 } as const;
 
-/** Referência de impressão (CMYK estimado para couché: confirmar com prova). */
+/** Print reference (CMYK estimated for coated paper: confirm with a proof). */
 export const PRINT_COLORS = {
   noite: { cmyk: [90, 75, 45, 65], rgb: [10, 22, 40] },
   cobre: { cmyk: [20, 60, 85, 15], rgb: [168, 106, 61] },
@@ -91,18 +95,18 @@ export interface GradientStop {
 }
 
 /**
- * Degradê cobre ("brilho"). Opcional: só no p do símbolo, só em tela e acima
- * de 48 px, um por peça. `claro` vai em fundo claro; `escuro`, sobre o Azul
- * Noite. No impresso, o brilho é hot stamping cobre.
+ * Copper gradient ("shine"). Optional: only on the p of the symbol, only on
+ * screen and above 48 px, one per piece. `light` goes on light backgrounds;
+ * `dark`, on Azul Noite. In print, the shine is copper hot stamping.
  */
 export const COPPER_GRADIENT = {
-  claro: [
+  light: [
     { color: "#7E4A27", offset: 0 },
     { color: "#B97C4B", offset: 0.45 },
     { color: "#E0AE80", offset: 0.55 },
     { color: "#9A5F35", offset: 1 },
   ],
-  escuro: [
+  dark: [
     { color: "#A86A3D", offset: 0 },
     { color: "#E2AC7C", offset: 0.45 },
     { color: "#F6D2AC", offset: 0.55 },
@@ -112,7 +116,7 @@ export const COPPER_GRADIENT = {
 
 export const FONT = {
   family: "Manrope",
-  /** Na falta da Manrope (e-mail, Office sem a fonte). */
+  /** When Manrope is not available (e-mail, Office without the font). */
   fallback: "Arial, sans-serif",
   stack: "Manrope, Arial, sans-serif",
   weights: {
@@ -122,13 +126,13 @@ export const FONT = {
     bold: 700,
     extrabold: 800,
   },
-  /** Arquivo variável (100 a 800) neste pacote, licença OFL ao lado. */
+  /** Variable file (100 to 800) in this package, OFL license next to it. */
   file: "assets/fonts/Manrope-wght.ttf",
 } as const;
 
 /**
- * Escala para artes de Instagram de 1080 px de largura. Números sempre em
- * ExtraBold, título em até 3 linhas, nada de frase inteira em caixa alta.
+ * Type scale for 1080 px wide Instagram artwork. Numbers always in
+ * ExtraBold, headings up to 3 lines, never a whole sentence in caps.
  */
 export const TYPE_SCALE_SOCIAL = {
   title: { size: [88, 104], weight: 800 },
@@ -137,68 +141,68 @@ export const TYPE_SCALE_SOCIAL = {
   label: { size: [28, 32], weight: 600 },
 } as const;
 
-/** Cores de cada tom do logo: d, p, nome e descritor. */
+/** Colors of each logo tone: d, p, wordmark and descriptor. */
 export const LOGO_TONES = {
-  positivo: {
+  positive: {
     d: COLORS.noite,
     p: COLORS.cobre,
     wordmark: COLORS.noite,
     descriptor: COLORS.ardosia,
-    gradient: COPPER_GRADIENT.claro,
+    gradient: COPPER_GRADIENT.light,
   },
-  negativo: {
+  negative: {
     d: "#FFFFFF",
     p: COLORS["cobre-claro"],
     wordmark: "#FFFFFF",
     descriptor: COLORS["ardosia-clara"],
-    gradient: COPPER_GRADIENT.escuro,
+    gradient: COPPER_GRADIENT.dark,
   },
 } as const;
 
-/** Cores aprovadas para o logo em uma cor só. */
+/** Approved colors for the single-color logo. */
 export const LOGO_MONO_COLORS = {
-  noite: COLORS.noite,
-  branco: "#FFFFFF",
-  preto: "#000000",
+  navy: COLORS.noite,
+  white: "#FFFFFF",
+  black: "#000000",
 } as const;
 
 /**
- * Tamanho mínimo de cada versão do logo (largura). Abaixo disso, troque de
- * versão: horizontal → sem descritor → símbolo.
+ * Minimum width of each logo version. Below it, switch versions:
+ * horizontal → horizontal without descriptor → symbol.
  */
 export const LOGO_MIN_WIDTH = {
   horizontal: { px: 260, mm: 55 },
-  "horizontal-sem-descritor": { px: 140, mm: 30 },
+  "horizontal-no-descriptor": { px: 140, mm: 30 },
   vertical: { px: 160, mm: 35 },
-  simbolo: { px: 16, mm: 6 },
-  /** O brilho não vai para o impresso. */
-  "simbolo-brilho": { px: 48, mm: null },
+  symbol: { px: 16, mm: 6 },
+  /** The shine is never printed. */
+  "symbol-shine": { px: 48, mm: null },
 } as const;
 
 /**
- * Área de proteção: meio bojo (½ X) em volta do logo, sem texto, borda ou
- * imagem. X = 48 unidades do símbolo, então a margem é 24 unidades
- * (os SVGs de `assets/logos` já trazem essa margem).
+ * Clear space: half a bowl (½ X) around the logo, with no text, border or
+ * image. X = 48 symbol units, so the margin is 24 units (the SVGs in
+ * `assets/logos` already include it).
  */
 export const LOGO_CLEAR_SPACE_UNITS = 24;
 
-/** Geometria do símbolo (unidades do viewBox -51 -44 102 88). */
+/** Symbol geometry (units of the -51 -44 102 88 viewBox). */
 export const SYMBOL_GEOMETRY = {
-  /** Diâmetro do bojo, igual à altura-x da Manrope. */
+  /** Bowl diameter, equal to Manrope's x-height. */
   x: 48,
-  /** Espessura da haste, ¼ de X. */
+  /** Stem thickness, ¼ of X. */
   t: 12,
-  /** Ascendente do d e descendente do p. */
+  /** Ascender of the d and descender of the p. */
   a: 20,
-  /** Vão do eixo entre as hastes: nunca fechar nem abrir. */
+  /** Axis gap between the stems: never close or widen it. */
   g: 6,
 } as const;
 
-/** Formatos das peças, em px. */
+/** Piece formats, in px. */
 export const FORMATS = {
   instagramFeed: { width: 1080, height: 1350 },
   instagramSquare: { width: 1080, height: 1080 },
-  /** Stories, Reels e TikTok. */
+  /** Stories, Reels and TikTok. */
   vertical: { width: 1080, height: 1920 },
   instagramAvatar: { width: 320, height: 320 },
   slides: { width: 1280, height: 720 },

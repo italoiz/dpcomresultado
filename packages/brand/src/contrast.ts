@@ -1,4 +1,4 @@
-/** Contraste WCAG entre duas cores em hex (#RRGGBB). */
+/** WCAG contrast between two hex colors (#RRGGBB). */
 
 function channel(value: number): number {
   const c = value / 255;
@@ -7,7 +7,7 @@ function channel(value: number): number {
 
 export function relativeLuminance(hex: string): number {
   const match = /^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(hex);
-  if (!match) throw new Error(`Cor inválida: ${hex}`);
+  if (!match) throw new Error(`Invalid color: ${hex}`);
   const [r, g, b] = match.slice(1).map((h) => channel(parseInt(h, 16))) as [
     number,
     number,
@@ -16,7 +16,7 @@ export function relativeLuminance(hex: string): number {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
-/** Razão de contraste (1 a 21). Texto comum pede ≥ 4,5; título grande, ≥ 3. */
+/** Contrast ratio (1 to 21). Body text needs ≥ 4.5; large headings, ≥ 3. */
 export function contrastRatio(a: string, b: string): number {
   const [hi, lo] = [relativeLuminance(a), relativeLuminance(b)].sort(
     (x, y) => y - x,

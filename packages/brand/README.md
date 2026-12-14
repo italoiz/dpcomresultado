@@ -1,72 +1,81 @@
 # @repo/brand
 
-A marca da **DP com Resultado** em código: tokens, todas as versões do logo Eixo d|p (SVG e componente React) e a fonte Manrope. Tudo que leva a marca (landing page, dashboards internos, apresentações, criativos) sai daqui, para não haver hex, fonte ou logo copiado à mão.
+The **DP com Resultado** brand in code: tokens, every version of the Eixo d|p logo (SVG files and a React component) and the Manrope font. Everything that carries the brand (landing page, internal dashboards, decks, creatives) comes from here, so no hex value, font or logo is ever copied by hand.
 
-As regras de uso (quando usar cada versão, cores, tom de voz) estão em `.agents/knowledge/project-brand-manual.md` e na skill `brand-guidelines`.
+Usage rules (which version to use where, colors, tone of voice) live in `.agents/knowledge/project-brand-manual.md` and in the `brand-guidelines` skill. Like all code in this repo, this package is written in en_US (see `.agents/knowledge/code-language.md`); brand content (name, descriptor, headline) stays in pt-BR.
 
-## O que tem aqui
+## What's inside
 
-| Caminho                                        | O que é                                                                                                                     |
-| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `src/tokens.ts` (`@repo/brand/tokens`)         | Nome, descritor, paleta "Noite e cobre", degradê cobre, fonte, escala tipográfica, tons do logo, tamanhos mínimos, formatos |
-| `src/components/logo.tsx` (`@repo/brand/logo`) | `<Logo />`: todas as versões do logo como SVG inline                                                                        |
-| `src/logo-paths.ts`                            | Desenho do símbolo e do nome, **gerado** a partir dos SVGs (não edite à mão)                                                |
-| `src/contrast.ts`                              | `contrastRatio(a, b)` para conferir legibilidade (WCAG)                                                                     |
-| `assets/logos/*.svg`                           | Os 30 arquivos finais do logo, fundo transparente, prontos para gráfica e redes                                             |
-| `assets/fonts/Manrope-wght.ttf`                | Manrope variável (100 a 800), licença OFL ao lado                                                                           |
-| `dist/tokens.css` / `dist/tokens.json`         | Gerados no build: variáveis CSS (`--dpcr-*`) e JSON para HTML, slides e scripts                                             |
+| Path                                           | What it is                                                                                                       |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `src/tokens.ts` (`@repo/brand/tokens`)         | Name, descriptor, "Noite e cobre" palette, copper gradient, font, type scale, logo tones, minimum sizes, formats |
+| `src/components/logo.tsx` (`@repo/brand/logo`) | `<Logo />`: every logo version as inline SVG                                                                     |
+| `src/logo-paths.ts`                            | Symbol and wordmark shapes, **generated** from the SVGs (do not edit by hand)                                    |
+| `src/contrast.ts`                              | `contrastRatio(a, b)` to check legibility (WCAG)                                                                 |
+| `assets/logos/*.svg`                           | The 30 final logo files, transparent background, ready for print and social media                                |
+| `assets/fonts/Manrope-wght.ttf`                | Variable Manrope (100 to 800), OFL license next to it                                                            |
+| `dist/tokens.css` / `dist/tokens.json`         | Generated at build time: CSS variables (`--dpcr-*`) and JSON for HTML, slides and scripts                        |
 
 ## `<Logo />`
 
 ```tsx
 import { Logo } from "@repo/brand/logo";
 
-<Logo />                                         // horizontal, positivo, com descritor (padrão)
-<Logo tone="negativo" height={48} />             // sobre o Azul Noite
-<Logo descriptor={false} width={180} />          // abaixo de 260 px de largura
-<Logo layout="vertical" tone="negativo" shine /> // vertical com brilho no p
-<Logo layout="simbolo" width={32} />             // símbolo sozinho (só onde o nome já aparece ao lado)
-<Logo layout="avatar" shine />                   // foto de perfil
-<Logo tone="mono" monoColor="branco" />          // uma cor: noite, branco ou preto
+<Logo />                                         // horizontal, positive, with descriptor (default)
+<Logo tone="negative" height={48} />             // on Azul Noite
+<Logo descriptor={false} width={180} />          // below 260 px wide
+<Logo layout="vertical" tone="negative" shine /> // vertical with shine on the p
+<Logo layout="symbol" width={32} />              // symbol alone (only where the name already shows next to it)
+<Logo layout="avatar" shine />                   // profile picture
+<Logo tone="mono" monoColor="white" />           // single color: navy, white or black
 ```
 
-| Prop               | Valores                                                   | Padrão               |
-| ------------------ | --------------------------------------------------------- | -------------------- |
-| `layout`           | `horizontal`, `vertical`, `simbolo`, `avatar`             | `horizontal`         |
-| `tone`             | `positivo` (fundo claro), `negativo` (Azul Noite), `mono` | `positivo`           |
-| `descriptor`       | só no horizontal                                          | `true`               |
-| `monoColor`        | `noite`, `branco`, `preto` (só com `mono`)                | `noite`              |
-| `shine`            | degradê cobre no p; ignorado em `mono`                    | `false`              |
-| `height` / `width` | px; o outro lado sai da proporção                         | `height={40}`        |
-| `title`            | texto para leitor de tela; `null` = decorativo            | `"DP com Resultado"` |
+| Prop               | Values                                                         | Default              |
+| ------------------ | -------------------------------------------------------------- | -------------------- |
+| `layout`           | `horizontal`, `vertical`, `symbol`, `avatar`                   | `horizontal`         |
+| `tone`             | `positive` (light background), `negative` (Azul Noite), `mono` | `positive`           |
+| `descriptor`       | horizontal only                                                | `true`               |
+| `monoColor`        | `navy`, `white`, `black` (only with `mono`)                    | `navy`               |
+| `shine`            | copper gradient on the p; ignored on `mono`                    | `false`              |
+| `height` / `width` | px; the other side follows the proportion                      | `height={40}`        |
+| `title`            | screen reader text; `null` = decorative                        | `"DP com Resultado"` |
 
-Não há prop de cor livre de propósito: o logo só existe nas combinações do manual.
+There is deliberately no free color prop: the logo only exists in the combinations from the manual.
 
-## Arquivos SVG
+## SVG files
 
-Nome: `eixo-<versão>-<tom>[-brilho].svg`.
+Name: `eixo-<version>-<tone>[-brilho].svg`. File names keep the Portuguese names used in the brand manual and in the files already delivered, so they don't match the prop values one to one:
 
-- Versões: `horizontal`, `horizontal-sem-descritor`, `vertical`, `simbolo`, `avatar-instagram`.
-- Tons: `positivo`, `negativo`, `mono-noite`, `mono-branco`, `mono-preto`; `-brilho` usa o degradê cobre no p.
-- Os negativos e o `mono-branco` têm letras claras e fundo transparente: coloque-os sobre o Azul Noite (ou cobre/foto escura, no caso do mono branco).
+| File part                  | `<Logo />` equivalent                      |
+| -------------------------- | ------------------------------------------ |
+| `horizontal`               | `layout="horizontal"`                      |
+| `horizontal-sem-descritor` | `layout="horizontal" descriptor={false}`   |
+| `vertical`                 | `layout="vertical"`                        |
+| `simbolo`                  | `layout="symbol"`                          |
+| `avatar-instagram`         | `layout="avatar"`                          |
+| `positivo` / `negativo`    | `tone="positive"` / `tone="negative"`      |
+| `mono-noite/branco/preto`  | `tone="mono" monoColor="navy/white/black"` |
+| `-brilho`                  | `shine`                                    |
 
-Num app Next.js, copie para `public/brand/` o que for usado, ou importe o arquivo pelo pacote (`@repo/brand/assets/logos/eixo-simbolo-positivo.svg`).
+Negative files and `mono-branco` have light letters on a transparent background: place them on Azul Noite (or on copper or a dark photo, for mono white).
 
-## Usar em um app
+In a Next.js app, copy what you use into `public/brand/`, or import the file through the package (`@repo/brand/assets/logos/eixo-simbolo-positivo.svg`).
+
+## Using it in an app
 
 ```jsonc
-// package.json do app
+// the app's package.json
 "dependencies": { "@repo/brand": "workspace:*" }
 ```
 
-O pacote é compilado para `dist/` (como o `@repo/ui`); o Turbo roda o build antes do app por causa do `dependsOn: ["^build"]`. Em HTML puro ou num deck, use `dist/tokens.css` e a fonte de `assets/fonts/`.
+The package compiles to `dist/` (like `@repo/ui`); Turbo builds it before the app because of `dependsOn: ["^build"]`. In plain HTML or a deck, use `dist/tokens.css` and the font in `assets/fonts/`.
 
-## Comandos
+## Commands
 
 ```sh
 pnpm --filter @repo/brand build                # tsc + tokens.css/json
 pnpm --filter @repo/brand test                 # vitest
-pnpm --filter @repo/brand generate:logo-paths  # após trocar um SVG em assets/logos
+pnpm --filter @repo/brand generate:logo-paths  # after replacing an SVG in assets/logos
 ```
 
-Os testes travam três coisas: `COLORS` igual ao tema Tailwind (`packages/tailwind-config/shared-styles.css`), `logo-paths.ts` igual aos SVGs e o contraste mínimo das combinações do manual.
+The tests lock three things: `COLORS` equal to the Tailwind theme (`packages/tailwind-config/shared-styles.css`), `logo-paths.ts` equal to the SVGs, and the minimum contrast of the manual's combinations.

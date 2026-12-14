@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-// @ts-expect-error: script em JS puro, sem tipos
+// @ts-expect-error: plain JS script, no types
 import { parseLogoSvg } from "../scripts/parse-logo-svg.mjs";
 import { LOGO_LAYOUTS, SYMBOL_PATHS } from "./logo-paths.js";
 
@@ -11,9 +11,9 @@ const ASSETS = join(import.meta.dirname, "../assets/logos");
 
 const SOURCES = {
   horizontal: "eixo-horizontal-positivo.svg",
-  "horizontal-sem-descritor": "eixo-horizontal-sem-descritor-positivo.svg",
+  "horizontal-no-descriptor": "eixo-horizontal-sem-descritor-positivo.svg",
   vertical: "eixo-vertical-positivo.svg",
-  simbolo: "eixo-simbolo-positivo.svg",
+  symbol: "eixo-simbolo-positivo.svg",
 } as const;
 
 function makeSut(file: string) {
@@ -39,7 +39,7 @@ describe("LOGO_LAYOUTS", () => {
 
 describe("SYMBOL_PATHS", () => {
   it("matches the d and p of the official symbol", () => {
-    const { sut } = makeSut(SOURCES.simbolo);
+    const { sut } = makeSut(SOURCES.symbol);
 
     expect(SYMBOL_PATHS).toEqual({ d: sut.d, p: sut.p });
   });
