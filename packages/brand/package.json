@@ -17,10 +17,11 @@
     "./logo-paths": "./dist/logo-paths.js",
     "./tokens.css": "./dist/tokens.css",
     "./tokens.json": "./dist/tokens.json",
+    "./brand-book.html": "./dist/brand-book.html",
     "./assets/*": "./assets/*"
   },
   "scripts": {
-    "build": "tsc && node scripts/build-tokens.mjs",
+    "build": "tsc && node scripts/build-tokens.mjs && node scripts/build-book.mjs",
     "dev": "tsc --watch",
     "generate:logo-paths": "node scripts/generate-logo-paths.mjs",
     "check-types": "tsc --noEmit",

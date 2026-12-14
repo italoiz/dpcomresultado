@@ -101,4 +101,6 @@ Formatos em `FORMATS` (`@repo/brand/tokens`).
 
 ## Arquivos de origem
 
+A versão navegável deste manual é o brand book `packages/brand/dist/brand-book.html`, gerado no build a partir dos tokens (fonte em `packages/brand/src/book/`): abra no navegador para ver logos, cores e tipografia renderizados.
+
 Os PDFs do manual (versão completa e versão v1 em linguagem simples) e o gerador dos SVGs ficam fora do repo. Coloque cópias locais em `.scratchpad/branding/` (no `.gitignore`) se precisar consultar.

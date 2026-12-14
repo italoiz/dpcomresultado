@@ -6,15 +6,17 @@ Usage rules (which version to use where, colors, tone of voice) live in `.agents
 
 ## What's inside
 
-| Path                                           | What it is                                                                                                       |
-| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `src/tokens.ts` (`@repo/brand/tokens`)         | Name, descriptor, "Noite e cobre" palette, copper gradient, font, type scale, logo tones, minimum sizes, formats |
-| `src/components/logo.tsx` (`@repo/brand/logo`) | `<Logo />`: every logo version as inline SVG                                                                     |
-| `src/logo-paths.ts`                            | Symbol and wordmark shapes, **generated** from the SVGs (do not edit by hand)                                    |
-| `src/contrast.ts`                              | `contrastRatio(a, b)` to check legibility (WCAG)                                                                 |
-| `assets/logos/*.svg`                           | The 30 final logo files, transparent background, ready for print and social media                                |
-| `assets/fonts/Manrope-wght.ttf`                | Variable Manrope (100 to 800), OFL license next to it                                                            |
-| `dist/tokens.css` / `dist/tokens.json`         | Generated at build time: CSS variables (`--dpcr-*`) and JSON for HTML, slides and scripts                        |
+| Path                                           | What it is                                                                                                                                                               |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `src/tokens.ts` (`@repo/brand/tokens`)         | Name, descriptor, "Noite e cobre" palette, copper gradient, font, type scale, logo tones, minimum sizes, formats                                                         |
+| `src/components/logo.tsx` (`@repo/brand/logo`) | `<Logo />`: every logo version as inline SVG                                                                                                                             |
+| `src/logo-paths.ts`                            | Symbol and wordmark shapes, **generated** from the SVGs (do not edit by hand)                                                                                            |
+| `src/contrast.ts`                              | `contrastRatio(a, b)` to check legibility (WCAG)                                                                                                                         |
+| `assets/logos/*.svg`                           | The 30 final logo files, transparent background, ready for print and social media                                                                                        |
+| `assets/fonts/Manrope-wght.ttf`                | Variable Manrope (100 to 800), OFL license next to it                                                                                                                    |
+| `dist/tokens.css` / `dist/tokens.json`         | Generated at build time: CSS variables (`--dpcr-*`) and JSON for HTML, slides and scripts                                                                                |
+| `dist/brand-book.html`                         | Generated at build time: the brand manual as one self-contained page (logo, palette, type, voice, formats), rendered from `src/book` with the same tokens and `<Logo />` |
+| `src/book/`                                    | Source of the brand book (React, rendered to static HTML by `scripts/build-book.mjs`)                                                                                    |
 
 ## `<Logo />`
 
@@ -69,6 +71,10 @@ In a Next.js app, copy what you use into `public/brand/`, or import the file thr
 ```
 
 The package compiles to `dist/` (like `@repo/ui`); Turbo builds it before the app because of `dependsOn: ["^build"]`. In plain HTML or a deck, use `dist/tokens.css` and the font in `assets/fonts/`.
+
+## Brand book
+
+`pnpm --filter @repo/brand build` writes `dist/brand-book.html`: one HTML file with the font inlined and no external requests, so it opens offline and can be sent as is. It is generated from the tokens, so a token change shows up there on the next build. To change its text or layout, edit `src/book/` (copy in pt-BR, code in en_US). `src/book/render.test.tsx` checks that it stays self-contained and lists every color, format and minimum size.
 
 ## Commands
 
